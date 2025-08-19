@@ -1,0 +1,22 @@
+[
+  {
+    "UserId": "e01",
+    "Username": "employee1",
+    "Password": "Password1!",
+    "FullName": "Emily Employee",
+    "Role": "EMPLOYEE",
+    "Department": "Engineering",
+    "Email": "emily.employee@example.com",
+    "Phone": "+1-555-0101"
+  },
+  {
+    "UserId": "m01",
+    "Username": "manager1",
+    "Password": "Password1!",
+    "FullName": "Mark Manager",
+    "Role": "MANAGER",
+    "Department": "Engineering",
+    "Email": "mark.manager@example.com",
+    "Phone": "+1-555-0202"
+  }
+]

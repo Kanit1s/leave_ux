@@ -1,0 +1,53 @@
+<mvc:View
+  controllerName="leaveux.controller.Login"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f">
+
+  <!-- Headerless page; we center the card ourselves -->
+  <Page showHeader="false">
+    <content>
+      <!-- Center everything both horizontally and vertically -->
+      <VBox width="100%" height="100%"
+            justifyContent="Center" alignItems="Center"
+            class="loginShell">
+
+        <!-- IMPORTANT: no width="100%" here; let CSS size the card -->
+        <VBox class="loginCard">
+          <!-- Header row -->
+          <HBox alignItems="Center" class="loginHeader">
+            <items>
+              <f:Avatar
+                src="sap-icon://employee"
+                displaySize="L"
+                displayShape="Circle"
+                backgroundColor="Accent6"/>
+              <VBox>
+                <Title text="Leave UX" level="H3"/>
+                <Text text="{i18n>loginTitle}" class="loginSubtitle"/>
+              </VBox>
+            </items>
+          </HBox>
+
+          <!-- Form -->
+          <VBox class="loginForm" width="100%">
+            <Label text="{i18n>username}" labelFor="inpUser"/>
+            <Input id="inpUser" width="100%" placeholder="{i18n>username}" valueLiveUpdate="true"/>
+
+            <Label text="{i18n>password}" class="sapUiSmallMarginTop" labelFor="inpPass"/>
+            <Input id="inpPass" width="100%" type="Password" placeholder="{i18n>password}" submit=".onSignIn"/>
+
+            <MessageStrip id="msgLogin" visible="false" type="Error" showCloseButton="true"
+                          class="sapUiSmallMarginTop"/>
+
+            <Button text="{i18n>signIn}" type="Emphasized" press="onSignIn"
+                    class="sapUiMediumMarginTop loginPrimaryBtn"/>
+
+            <Text text="Demo Users: employee1 / Password1! | manager1 / Password1!"
+                  class="demoHint sapUiSmallMarginTop"/>
+          </VBox>
+        </VBox>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

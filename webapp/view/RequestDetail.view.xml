@@ -1,0 +1,25 @@
+<mvc:View controllerName="leaveux.controller.RequestDetail"
+          xmlns:mvc="sap.ui.core.mvc"
+          xmlns="sap.m"
+          xmlns:form="sap.ui.layout.form">
+    <Page title="Request Detail">
+        <content>
+            <form:SimpleForm editable="false"
+                             layout="ResponsiveGridLayout"
+                             class="sapUiLargeMargin"
+                             labelSpanL="3" labelSpanM="3" labelSpanS="12"
+                             adjustLabelSpan="false">
+                
+                <Label text="ID"/><Text text="{detail>/RequestId}"/>
+                <Label text="{i18n>employee}"/><Text text="{detail>/UserFullName}"/>
+                <Label text="{i18n>type}"/><Text text="{detail>/Type}"/>
+                <Label text="{i18n>startDate}"/><Text text="{path:'detail>/StartDate', formatter: '.fmtDate'}"/>
+                <Label text="{i18n>endDate}"/><Text text="{path:'detail>/EndDate',   formatter: '.fmtDate'}"/>
+                <Label text="{i18n>reason}"/><Text text="{detail>/Reason}"/>
+                <Label text="{i18n>status}"/><ObjectStatus text="{detail>/Status}"/>
+                <Label text="Manager Comment"/><Text text="{detail>/ManagerComment}"/>
+                
+            </form:SimpleForm>
+        </content>
+    </Page>
+</mvc:View>

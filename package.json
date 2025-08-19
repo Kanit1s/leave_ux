@@ -1,0 +1,14 @@
+{
+  "name": "leave-ux",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "ui5 serve -o index.html",
+    "start:shell": "ui5 serve -o flpSandbox.html",
+    "build": "ui5 build --all"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^3.8.1",
+    "ui5-middleware-simpleproxy": "^3.4.3"
+  }
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx">
+    <edmx:DataServices m:DataServiceVersion="2.0" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+        <Schema Namespace="LeaveService" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="User">
+                <Key><PropertyRef Name="UserId"/></Key>
+                <Property Name="UserId" Type="Edm.String" Nullable="false"/>
+                <Property Name="Username" Type="Edm.String"/>
+                <Property Name="Password" Type="Edm.String"/>
+                <Property Name="FullName" Type="Edm.String"/>
+                <Property Name="Role" Type="Edm.String"/>
+                <!-- NEW: profile fields -->
+                <Property Name="Department" Type="Edm.String"/>
+                <Property Name="Email" Type="Edm.String"/>
+                <Property Name="Phone" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="LeaveBalance">
+                <Key><PropertyRef Name="UserId"/></Key>
+                <Property Name="UserId" Type="Edm.String" Nullable="false"/>
+                <Property Name="TotalLeaves" Type="Edm.Int16"/>
+                <Property Name="SickAvailable" Type="Edm.Int16"/>
+                <Property Name="VacationAvailable" Type="Edm.Int16"/>
+            </EntityType>
+            <EntityType Name="LeaveRequest">
+                <Key><PropertyRef Name="RequestId"/></Key>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false"/>
+                <Property Name="UserId" Type="Edm.String"/>
+                <Property Name="Type" Type="Edm.String"/>
+                <Property Name="StartDate" Type="Edm.DateTime"/>
+                <Property Name="EndDate" Type="Edm.DateTime"/>
+                <Property Name="Reason" Type="Edm.String"/>
+                <Property Name="Status" Type="Edm.String"/>
+                <Property Name="ManagerComment" Type="Edm.String"/>
+                <Property Name="CreatedAt" Type="Edm.DateTime"/>
+            </EntityType>
+            <EntityContainer Name="DefaultContainer">
+                <EntitySet Name="Users" EntityType="LeaveService.User"/>
+                <EntitySet Name="LeaveBalances" EntityType="LeaveService.LeaveBalance"/>
+                <EntitySet Name="LeaveRequests" EntityType="LeaveService.LeaveRequest"/>
+            </EntityContainer>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

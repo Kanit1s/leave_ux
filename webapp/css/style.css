@@ -1,0 +1,77 @@
+.kpiBox .sapMTitle {
+  font-weight: 700;
+}
+.kpiValue {
+  font-size: 2rem;
+  margin-top: 0.25rem;
+}
+
+/* Space out the row actions a bit */
+.actionsCell {
+  gap: 0.5rem;
+}
+
+/* Make the transparent "View" read like a link */
+.action-view .sapMBtnContent,
+.action-view .sapMBtnIcon {
+  color: var(--sapLinkColor);
+}
+.action-view:hover .sapMBtnContent {
+  text-decoration: underline;
+}
+
+/* --- Login page polish --- */
+.loginShell{
+  padding: 2rem;
+  background: linear-gradient(180deg, var(--sapBackgroundColor) 0%, var(--sapShell_Background) 100%);
+}
+
+/* Neat, centered card with a fixed, professional width */
+.loginCard{
+  width: 480px;                 /* <- key: fixed width */
+  max-width: 92vw;              /* keep responsive on tiny screens */
+  background: var(--sapTile_Background);
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.10);
+  padding: 1.75rem 1.5rem 1.5rem 1.5rem;
+}
+
+/* Slightly larger on big desktops, still centered */
+@media (min-width: 1400px){
+  .loginCard{ width: 520px; }
+}
+
+.loginHeader{ gap: .75rem; margin-bottom: .5rem; }
+.loginSubtitle{ color: var(--sapContent_LabelColor); }
+.loginForm{ margin-top: .5rem; }
+.loginPrimaryBtn{ width: 100%; }
+.demoHint{ color: var(--sapContent_LabelColor); }
+
+/* Tidy input corners */
+.loginCard .sapMInputBaseInner{ border-radius: 10px; }
+
+/* === Profile Card: denser header + compact form spacing === */
+.profileCard .sapFCardHeader {
+  padding: .75rem 1rem .5rem 1rem;
+}
+.profileForm .sapUiFormResGridCont { padding: 0; }
+.profileForm .sapUiFormResGrid>div { padding-top: .25rem; }
+.profileForm .sapUiFormResGridLbl { padding-top: .25rem; }
+.profileForm .sapUiFormResGridFields { padding-top: .25rem; }
+
+/* === KPI Row: consistent height, smaller gaps, centered numbers === */
+.kpiGrid { gap: .75rem; }
+.kpiCard .sapFCardContent { padding: .75rem 1rem; }
+.kpiCardBody { padding: .25rem 0 .5rem; min-height: 72px; }
+.kpiCard .sapMObjectNumberText {
+  font-size: 1.6rem;
+  line-height: 1.8rem;
+}
+
+/* Optional: slightly soften tile look */
+.kpiCard .sapFCard,
+.profileCard .sapFCard {
+  border-radius: 14px;
+}
+
+

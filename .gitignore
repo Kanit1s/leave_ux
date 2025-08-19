@@ -1,0 +1,23 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# Env secrets
+.env
+.env.*
+
+# Dependencies (remove if not using Node)
+node_modules/
+
+# Build output
+dist/
+build/
+out/

@@ -1,0 +1,112 @@
+[
+  {
+    "RequestId": "REQ-SEED1",
+    "UserId": "e01",
+    "Type": "VACATION",
+    "StartDate": "2025-08-18T00:00:00",
+    "EndDate": "2025-08-20T00:00:00",
+    "Reason": "Family trip",
+    "Status": "SUBMITTED",
+    "ManagerComment": "",
+    "CreatedAt": "2025-08-16T10:00:00"
+  },
+  {
+    "RequestId": "REQ-SEED2",
+    "UserId": "e01",
+    "Type": "SICK",
+    "StartDate": "2025-08-10T00:00:00",
+    "EndDate": "2025-08-11T00:00:00",
+    "Reason": "Flu",
+    "Status": "APPROVED",
+    "ManagerComment": "Get well soon",
+    "CreatedAt": "2025-08-09T09:30:00"
+  },
+  {
+    "RequestId": "REQ-SEED3",
+    "UserId": "e01",
+    "Type": "VACATION",
+    "StartDate": "2025-09-02T00:00:00",
+    "EndDate": "2025-09-06T00:00:00",
+    "Reason": "Festival travel",
+    "Status": "SUBMITTED",
+    "ManagerComment": "",
+    "CreatedAt": "2025-08-25T08:45:00"
+  },
+  {
+    "RequestId": "REQ-SEED4",
+    "UserId": "e01",
+    "Type": "VACATION",
+    "StartDate": "2025-07-01T00:00:00",
+    "EndDate": "2025-07-03T00:00:00",
+    "Reason": "Beach break",
+    "Status": "REJECTED",
+    "ManagerComment": "Peak workload period",
+    "CreatedAt": "2025-06-20T14:10:00"
+  },
+  {
+    "RequestId": "REQ-SEED5",
+    "UserId": "e01",
+    "Type": "SICK",
+    "StartDate": "2025-05-15T00:00:00",
+    "EndDate": "2025-05-16T00:00:00",
+    "Reason": "Dental surgery",
+    "Status": "APPROVED",
+    "ManagerComment": "Approved",
+    "CreatedAt": "2025-05-14T11:00:00"
+  },
+  {
+    "RequestId": "REQ-SEED6",
+    "UserId": "e01",
+    "Type": "SICK",
+    "StartDate": "2025-08-22T00:00:00",
+    "EndDate": "2025-08-22T00:00:00",
+    "Reason": "Doctor appointment",
+    "Status": "SUBMITTED",
+    "ManagerComment": "",
+    "CreatedAt": "2025-08-21T16:15:00"
+  },
+  {
+    "RequestId": "REQ-SEED7",
+    "UserId": "e01",
+    "Type": "VACATION",
+    "StartDate": "2025-06-10T00:00:00",
+    "EndDate": "2025-06-14T00:00:00",
+    "Reason": "Out-of-town wedding",
+    "Status": "APPROVED",
+    "ManagerComment": "Enjoy!",
+    "CreatedAt": "2025-05-30T09:05:00"
+  },
+  {
+    "RequestId": "REQ-SEED8",
+    "UserId": "e01",
+    "Type": "VACATION",
+    "StartDate": "2025-12-24T00:00:00",
+    "EndDate": "2025-12-31T00:00:00",
+    "Reason": "Year-end holidays",
+    "Status": "SUBMITTED",
+    "ManagerComment": "",
+    "CreatedAt": "2025-11-30T10:20:00"
+  },
+  {
+    "RequestId": "REQ-SEED9",
+    "UserId": "e01",
+    "Type": "SICK",
+    "StartDate": "2025-04-02T00:00:00",
+    "EndDate": "2025-04-02T00:00:00",
+    "Reason": "Migraine",
+    "Status": "REJECTED",
+    "ManagerComment": "Please attach doctor note next time",
+    "CreatedAt": "2025-04-01T15:40:00"
+  },
+  {
+    "RequestId": "REQ-SEED10",
+    "UserId": "e01",
+    "Type": "VACATION",
+    "StartDate": "2025-03-18T00:00:00",
+    "EndDate": "2025-03-20T00:00:00",
+    "Reason": "Short getaway",
+    "Status": "APPROVED",
+    "ManagerComment": "OK",
+    "CreatedAt": "2025-03-01T12:00:00"
+  }
+]

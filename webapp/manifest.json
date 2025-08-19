@@ -1,0 +1,80 @@
+{
+  "_version": "1.48.0",
+  "sap.app": {
+    "id": "leaveux",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "title": "Leave UX App",
+    "description": "Role-based Leave Management with Mock OData",
+    "dataSources": {
+      "mainService": {
+        "uri": "/leave-service/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "fullWidth": true
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "leaveux.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "dependencies": {
+      "libs": {
+        "sap.m": {},
+        "sap.f": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "useBatch": true
+        }
+      },
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "leaveux.i18n.i18n"
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "leaveux.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "async": true
+      },
+      "routes": [
+        { "pattern": "", "name": "login", "target": "Login" },
+        { "pattern": "employee", "name": "employee", "target": "Employee" },
+        { "pattern": "manager", "name": "manager", "target": "Manager" },
+        {
+          "pattern": "manager/request/{RequestId}",
+          "name": "requestDetail",
+          "target": "RequestDetail"
+        }
+      ],
+      "targets": {
+        "Login": { "viewName": "Login" },
+        "Employee": { "viewName": "Employee" },
+        "Manager": { "viewName": "Manager" },
+        "RequestDetail": { "viewName": "RequestDetail" }
+      }
+    }
+  }
+}

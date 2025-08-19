@@ -1,0 +1,95 @@
+<mvc:View
+  controllerName="leaveux.controller.Employee"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:l="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:f="sap.f"
+  xmlns:cards="sap.f.cards">
+
+  <Page title="{i18n>balancesTitle}">
+    <customHeader>
+      <Bar>
+        <contentLeft>
+          <Button icon="sap-icon://log" text="{i18n>signOut}" press="onSignOut"/>
+        </contentLeft>
+        <contentRight>
+          <Button text="{i18n>requestLeave}" type="Emphasized" press="onOpenRequest"/>
+        </contentRight>
+      </Bar>
+    </customHeader>
+
+    <content>
+      <!-- ===== Profile (full width card) ===== -->
+      <f:Card width="100%" class="profileCard">
+        <f:header>
+          <cards:Header
+            title="{session>/currentUser/FullName}"
+            subtitle="Employee Profile"
+            iconSrc="sap-icon://employee"
+            statusText="{= 'ID: ' + ${session>/currentUser/UserId}}"/>
+        </f:header>
+        <f:content>
+          <form:SimpleForm
+            editable="false"
+            layout="ResponsiveGridLayout"
+            class="profileForm sapUiContentPadding"
+            labelSpanL="4" labelSpanM="5" labelSpanS="12"
+            emptySpanL="1" emptySpanM="0" emptySpanS="0"
+            adjustLabelSpan="false"
+            columnsL="2" columnsM="2">
+            <Label text="Full Name"/><Text text="{session>/currentUser/FullName}"/>
+            <Label text="User ID"/><Text text="{session>/currentUser/UserId}"/>
+            <Label text="Department"/><Text text="{session>/currentUser/Department}"/>
+            <Label text="Email"/>
+            <Link text="{session>/currentUser/Email}"
+                  href="{= 'mailto:' + ${session>/currentUser/Email}}"/>
+            <Label text="Contact"/><Text text="{session>/currentUser/Phone}"/>
+            <Label text="Role"/><Text text="{session>/currentUser/Role}"/>
+          </form:SimpleForm>
+        </f:content>
+      </f:Card>
+
+      <!-- ===== KPI Cards (3-up) ===== -->
+      <l:Grid defaultSpan="L4 M6 S12" width="100%" class="sapUiMediumMarginTop kpiGrid">
+        <l:content>
+          <!-- Total -->
+          <f:Card class="kpiCard">
+            <f:header>
+              <cards:Header title="{i18n>kpiTotal}"/>
+            </f:header>
+            <f:content>
+              <VBox alignItems="Center" class="kpiCardBody">
+                <ObjectNumber number="{LeaveBalances>/TotalLeaves}" emphasized="true"/>
+              </VBox>
+            </f:content>
+          </f:Card>
+
+          <!-- Sick -->
+          <f:Card class="kpiCard">
+            <f:header>
+              <cards:Header title="{i18n>kpiSick}"/>
+            </f:header>
+            <f:content>
+              <VBox alignItems="Center" class="kpiCardBody">
+                <ObjectNumber number="{LeaveBalances>/SickAvailable}" state="Warning" emphasized="true"/>
+              </VBox>
+            </f:content>
+          </f:Card>
+
+          <!-- Vacation -->
+          <f:Card class="kpiCard">
+            <f:header>
+              <cards:Header title="{i18n>kpiVacation}"/>
+            </f:header>
+            <f:content>
+              <VBox alignItems="Center" class="kpiCardBody">
+                <ObjectNumber number="{LeaveBalances>/VacationAvailable}" state="Success" emphasized="true"/>
+              </VBox>
+            </f:content>
+          </f:Card>
+        </l:content>
+      </l:Grid>
+    </content>
+  </Page>
+</mvc:View>

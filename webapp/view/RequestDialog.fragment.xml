@@ -1,0 +1,21 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog title="{i18n>requestLeave}" stretchOnPhone="true">
+        <VBox class="sapUiMediumMargin">
+            <Select id="reqType" width="100%" items=":sap.ui.getCore().getModel('i18n').getResourceBundle()">
+                <items>
+                    <core:Item key="SICK" text="Sick"/>
+                    <core:Item key="VACATION" text="Vacation"/>
+                </items>
+            </Select>
+            <DatePicker id="reqStart" width="100%" placeholder="{i18n>startDate}"/>
+            <DatePicker id="reqEnd" width="100%" placeholder="{i18n>endDate}"/>
+            <TextArea id="reqReason" width="100%" rows="4" placeholder="{i18n>reason}"/>
+        </VBox>
+        <beginButton>
+            <Button text="{i18n>submit}" type="Emphasized" press=".onSubmitRequest"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>cancel}" press=".onCancelRequest"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

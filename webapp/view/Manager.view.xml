@@ -1,0 +1,91 @@
+<mvc:View
+    controllerName="leaveux.controller.Manager"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    
+    <Page title="{i18n>managerTitle}">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button icon="sap-icon://log" text="{i18n>signOut}" press="onSignOut"/>
+                </contentLeft>
+                <contentRight>
+                    <SegmentedButton id="segFilter" selectedKey="SUBMITTED" selectionChange="onFilterChange">
+                        <items>
+                            <SegmentedButtonItem key="SUBMITTED" text="Submitted"/>
+                            <SegmentedButtonItem key="ALL" text="All"/>
+                        </items>
+                    </SegmentedButton>
+                    <SearchField id="search" width="18rem" class="sapUiSmallMarginBegin"
+                                 liveChange="onSearch" search="onSearchSubmit"/>
+                </contentRight>
+            </Bar>
+        </customHeader>
+        
+        <content>
+            <!-- removed autoPopinMode to satisfy the Language Assistant -->
+            <Table id="tbl" items="{req>/}" sticky="ColumnHeaders">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="{i18n>managerTitle}" level="H4"/>
+                    </Toolbar>
+                </headerToolbar>
+                
+                <columns>
+                    <!-- Keep employee always visible -->
+                    <Column minScreenWidth="Tablet" demandPopin="false">
+                        <Text text="{i18n>employee}"/>
+                    </Column>
+                    
+                    <!-- These can pop into the row on small screens -->
+                    <Column minScreenWidth="Desktop" demandPopin="true">
+                        <Text text="{i18n>type}"/>
+                    </Column>
+                    <Column minScreenWidth="Desktop" demandPopin="true">
+                        <Text text="{i18n>startDate}"/>
+                    </Column>
+                    <Column minScreenWidth="Desktop" demandPopin="true">
+                        <Text text="{i18n>endDate}"/>
+                    </Column>
+                    <Column minScreenWidth="Desktop" demandPopin="true">
+                        <Text text="{i18n>status}"/>
+                    </Column>
+                    <Column minScreenWidth="Desktop" demandPopin="true">
+                        <Text text="{i18n>createdAt}"/>
+                    </Column>
+                    
+                    <!-- Wider actions column so “View / Approve / Reject” don’t clip -->
+                    <Column width="18rem" hAlign="End" demandPopin="false">
+                        <Text text="Actions"/>
+                    </Column>
+                </columns>
+                
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <ObjectIdentifier title="{req>UserFullName}" text="{req>UserId}"/>
+                            <ObjectStatus text="{req>Type}"/>
+                            <Text text="{path: 'req>StartDate', formatter: '.fmtDate'}"/>
+                            <Text text="{path: 'req>EndDate',   formatter: '.fmtDate'}"/>
+                            <ObjectStatus text="{req>Status}"
+                                          state="{= ${req>Status}==='APPROVED' ? 'Success' : ${req>Status}==='REJECTED' ? 'Error' : 'Warning'}"/>
+                            <Text text="{path:'req>CreatedAt', formatter: '.fmtDateTime'}"/>
+                            
+                            <HBox justifyContent="End" alignItems="Center" width="100%" class="actionsCell">
+                                <!-- Link-style button with icon -->
+                                <Button text="{i18n>view}"
+                                        type="Transparent"
+                                        icon="sap-icon://show"
+                                        tooltip="View details"
+                                        class="action-view sapUiTinyMarginEnd"
+                                        press="onView"/>
+                                <Button text="{i18n>approve}" type="Accept"  class="sapUiTinyMarginEnd" press="onApprove"/>
+                                <Button text="{i18n>reject}"  type="Reject"  press="onReject"/>
+                            </HBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
